@@ -18,3 +18,8 @@ jax
 numpyro
 arviz
 textstat
+transformers
+peft
+trl
+sentencepiece
+protobuf
