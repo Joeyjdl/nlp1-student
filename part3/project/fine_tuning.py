@@ -3,7 +3,7 @@ import time
 
 from datasets import Dataset
 import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM, DataCollatorForLanguageModeling
+from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import LoraConfig, get_peft_model
 from trl import SFTConfig, SFTTrainer
 
@@ -118,14 +118,11 @@ class FineTuning:
         tokenized_training_dataset = tokenized_training_dataset.with_format("torch")
         tokenized_validation_dataset = tokenized_validation_dataset.with_format("torch")
 
-        data_collator = DataCollatorForLanguageModeling(tokenizer=self.tokenizer, mlm=False)
-
         trainer = SFTTrainer(
             model=self.model,
             args=self.training_args,
             train_dataset=tokenized_training_dataset,
             eval_dataset=tokenized_validation_dataset,
-            data_collator=data_collator,
             processing_class=self.tokenizer,
         )
 

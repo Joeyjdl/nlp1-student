@@ -50,16 +50,9 @@ class Generation(TutorialGeneration):
             {"role": "system", "content": instruction},
             {"role": "user", "content": question},
         ]
-        t = self.tokenizer.apply_chat_template(
-            messages, add_generation_prompt=True, tokenize=True
+        return self.tokenizer.apply_chat_template(
+            messages, add_generation_prompt=True, tokenize=True, return_dict=False
         )
-        if isinstance(t, torch.Tensor):
-            t = t.tolist()
-        if isinstance(t, dict):
-            t = t["input_ids"]
-        if len(t) > 0 and isinstance(t[0], list):
-            t = t[0]
-        return t
 
 
 def free_generation(gen):

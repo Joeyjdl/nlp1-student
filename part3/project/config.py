@@ -150,7 +150,7 @@ RUNS = [
         "instruction": "binary_mcq",
         "pair_format": "sentence_lines",
         "paraphrase_target": None,
-        "enabled": False,
+        "enabled": True,
     },
     {
         "id": "qwen_0shot_mcq_b",
@@ -159,7 +159,7 @@ RUNS = [
         "instruction": "binary_mcq",
         "pair_format": "sep_input",
         "paraphrase_target": None,
-        "enabled": False,
+        "enabled": True,
     },
     {
         "id": "llama_0shot_mcq_c1",
