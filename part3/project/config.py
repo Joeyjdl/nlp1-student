@@ -49,7 +49,17 @@ INSTRUCTIONS = OrderedDict([
     ("binary_yesno_style", {
         "text": (
             "Decide if the two sentences mean the same thing. "
-            "Reply with only (A) not paraphrase or (B) paraphrase."
+            "Reply with only A if they do not, or B if they do."
+        ),
+    }),
+    ("binary_word_order", {
+        "text": (
+            "You are a bot that decides whether two sentences are paraphrases of each other. "
+            "Pay close attention to word order and who did what to whom. "
+            "The same words in a different order can change the meaning, "
+            "but a change in word order does not always change the meaning. "
+            "The options are: (A) not paraphrase, (B) paraphrase. "
+            "Just respond with the letter of the answer (A/B)."
         ),
     }),
 ])
@@ -90,7 +100,6 @@ SFT_KWARGS = {
 GEN_KWARGS = {
     "max_new_tokens": 16,
     "batch_size": 16,
-    "num_examples_per_class": 1,
     "invalid_retries": 3,
 }
 
@@ -131,6 +140,7 @@ RUNS = [
         "mode": "few-shot",
         "instruction": "binary_mcq",
         "pair_format": "are_paraphrases",
+        "num_examples_per_class": 1,
         "paraphrase_target": DEFAULT_PARAPHRASE_TARGET,
         "enabled": True,
     },
@@ -143,6 +153,69 @@ RUNS = [
         "paraphrase_target": DEFAULT_PARAPHRASE_TARGET,
         "enabled": True,
     },
+    {
+        "id": "qwen_0shot_binary_yesno_style",
+        "model": "qwen-0.5b-instruct",
+        "mode": "0-shot",
+        "instruction": "binary_yesno_style",
+        "pair_format": "are_paraphrases",
+        "paraphrase_target": None,
+        "enabled": True,
+    },
+    {
+        "id": "qwen_ft_binary_yesno_style",
+        "model": "qwen-0.5b-instruct",
+        "mode": "ft",
+        "instruction": "binary_yesno_style",
+        "pair_format": "are_paraphrases",
+        "paraphrase_target": None,
+        "enabled": True,
+    },
+    {
+        "id": "qwen_0shot_binary_word_order",
+        "model": "qwen-0.5b-instruct",
+        "mode": "0-shot",
+        "instruction": "binary_word_order",
+        "pair_format": "are_paraphrases",
+        "paraphrase_target": None,
+        "enabled": True,
+    },
+    {
+        "id": "qwen_ft_binary_word_order",
+        "model": "qwen-0.5b-instruct",
+        "mode": "ft",
+        "instruction": "binary_word_order",
+        "pair_format": "are_paraphrases",
+        "paraphrase_target": None,
+        "enabled": True,
+    },
+    *[
+        {
+            "id": f"qwen_fewshot_mcq_c1_{count}pc",
+            "model": "qwen-0.5b-instruct",
+            "mode": "few-shot",
+            "instruction": "binary_mcq",
+            "pair_format": "are_paraphrases",
+            "num_examples_per_class": count,
+            "paraphrase_target": None,
+            "enabled": True,
+        }
+        for count in (2, 4)
+    ],
+    *[
+        {
+            "id": f"qwen_ft_fewshot_mcq_c1_{count}pc",
+            "model": "qwen-0.5b-instruct",
+            "mode": "ft-few-shot",
+            "instruction": "binary_mcq",
+            "pair_format": "are_paraphrases",
+            "num_examples_per_class": count,
+            "adapter_run_id": "qwen_ft_mcq_c1",
+            "paraphrase_target": None,
+            "enabled": True,
+        }
+        for count in (1, 2, 4)
+    ],
     {
         "id": "qwen_0shot_mcq_a",
         "model": "qwen-0.5b-instruct",
